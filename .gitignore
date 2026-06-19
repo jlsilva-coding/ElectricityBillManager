@@ -7,6 +7,14 @@ deploy
 personal
 main.py
 .vscode
+
+### Python ###
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+data/
 ### Linux ###
 *~
 

@@ -1,0 +1,48 @@
+{
+  "comparison_engine": "erse",
+  "alert_sink": "ntfy",
+  "state_file": "data/state.json",
+  "cache_file": "data/erse-offers-cache.json",
+  "cache_ttl_seconds": 86400,
+  "current_contract": {
+    "supplier": "Current supplier",
+    "name": "Current contract",
+    "total_eur": 45.2
+  },
+  "consumption": {
+    "cycle": "simple",
+    "billing_period": "monthly",
+    "power_kva": 6.9,
+    "simple_kwh": 183
+  },
+  "alert_policy": {
+    "minimum_savings_eur": 2.5,
+    "ignore_indexed_prices": true,
+    "ignore_loyalty_period": true,
+    "only_alert_once_per_offer": true
+  },
+  "erse": {
+    "url": "https://simulador.precos.erse.pt/connectors/simular_eletricidade/",
+    "show_electricity_price": true,
+    "filters": {
+      "familias_numerosas": false,
+      "fidelizacao": false,
+      "indexacao_spot": true,
+      "novos_clientes": true,
+      "sem_precos_indexados": true,
+      "sem_reembolsos": true,
+      "sem_restricoes_adicionais": false,
+      "servicos_adicionais": false,
+      "contratacao": true,
+      "energia_100_renovavel": false,
+      "faturacao": true,
+      "pagamento": true,
+      "tarifa_social": false
+    }
+  },
+  "ntfy": {
+    "base_url": "https://ntfy.sh/",
+    "topic_env": "DEFAULT_NEW_ELECTRICITY_DEAL_TOPIC",
+    "error_topic_env": "DEFAULT_ERROR_TOPIC"
+  }
+}
